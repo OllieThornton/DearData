@@ -109,7 +109,7 @@ void drawEntries() {
   }
   
   for (Entry entry : entries) {
-    drawEntry(entry, 15, (((days.indexOf(entry.day)*(1.0/7))+(1.0/14)) * axisWidth) + axisLowerX,(entryProgress[days.indexOf(entry.day)]*(1.0/(numOfDays[days.indexOf(entry.day)] - 1)) * (axisHeight - 15)) + (1.2 * axisLowerY));
+    drawEntry(entry, 15, (((days.indexOf(entry.day)*(1.0/7))+(1.0/14)) * axisWidth) + axisLowerX,(entryProgress[days.indexOf(entry.day)]*(1.0/(numOfDays[days.indexOf(entry.day)] - 1)) * (axisHeight - 15)) + ((1 + (0.2 * (400 / height))) * axisLowerY));
     entryProgress[days.indexOf(entry.day)] += 1;
   }
 }
@@ -126,4 +126,34 @@ void drawEntry(Entry entry, int size, float x, float y) {
   
   fill(colour);
   circle(x, y, size);
+  
+  drawLogicErrors(numOfLogicErrors, size, x, y);
+}
+
+void drawLogicErrors(int numOfErrors, int entrySize, float entryX, float entryY) {
+  noStroke();
+  float degreesApart = PI / numOfErrors / 3;
+  for (int i = 0; i < numOfErrors; i++) {
+    float x = cos(degreesApart * i * 3);
+    float y = sin(degreesApart * i * 3);
+    x = entryX + x * entrySize * 1.5;
+    y = entryY + y * entrySize * 1.5;
+    PVector corner1 = new PVector(x, y);
+    
+    x = cos((degreesApart * i - 0.1) * 3);
+    y = sin((degreesApart * i - 0.1) * 3);
+    x = entryX + x * entrySize * 1.1;
+    y = entryY + y * entrySize * 1.1;
+    PVector corner2 = new PVector(x, y);
+    
+    x = cos((degreesApart * i + 0.1) * 3);
+    y = sin((degreesApart * i + 0.1) * 3);
+    x = entryX + x * entrySize * 1.1;
+    y = entryY + y * entrySize * 1.1;
+    PVector corner3 = new PVector(x, y);
+    
+    fill(255, 255, 0);
+    triangle(corner1.x, corner1.y, corner2.x, corner2.y, corner3.x, corner3.y);
+  }
+  stroke(1);
 }
