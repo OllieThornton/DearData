@@ -18,7 +18,7 @@ void setup() {
     println(entry.numOfSyntaxErrors);
   }
 
-  size(400, 400);
+  size(750, 750);
 }
 
 void draw() {
@@ -128,6 +128,7 @@ void drawEntry(Entry entry, int size, float x, float y) {
   circle(x, y, size);
   
   drawLogicErrors(numOfLogicErrors, size, x, y);
+  drawSyntaxErrors(numOfSyntaxErrors, size, x, y);
 }
 
 void drawLogicErrors(int numOfErrors, int entrySize, float entryX, float entryY) {
@@ -156,4 +157,18 @@ void drawLogicErrors(int numOfErrors, int entrySize, float entryX, float entryY)
     triangle(corner1.x, corner1.y, corner2.x, corner2.y, corner3.x, corner3.y);
   }
   stroke(1);
+}
+
+void drawSyntaxErrors(int numOfErrors, int entrySize, float entryX, float entryY) {
+  noStroke();
+  float degreesApart = PI / numOfErrors / 3;
+  for (int i = 0; i < numOfErrors; i++) {
+    float x = cos(PI + degreesApart * i * 3);
+    float y = sin(PI + degreesApart * i * 3);
+    x = entryX + x * entrySize * 1.5;
+    y = entryY + y * entrySize * 1.5;
+    
+    fill(255, 0, 0);
+    circle(x, y, entrySize * 0.5);
+  }
 }
