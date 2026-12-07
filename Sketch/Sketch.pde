@@ -10,13 +10,6 @@ void setup() {
   readData();
   
   generateColours();
-  
-  for (Entry entry : entries) {
-    println(entry.day);
-    println(entry.cause);
-    println(entry.numOfLogicErrors);
-    println(entry.numOfSyntaxErrors);
-  }
 
   size(750, 750);
 }
@@ -24,9 +17,7 @@ void setup() {
 void draw() {
   background(200);
   if (!keyPressed) {
-    fill(0);
-    textAlign(LEFT, TOP);
-    text("Press any key for the legend", 0, 0);
+    drawLegendText();
     
     drawAxis();
   
@@ -34,20 +25,7 @@ void draw() {
     
     drawEntries();
   } else {
-    drawEntry(new Entry("Monday", "Dear Data", 3, 3), 50, width / 2, height / 2);
-    fill(0);
-    textAlign(LEFT, TOP);
-    text("The colour of the circle is the cause for programming", 0, 0);
-    for (int i = 0; i<causes.size(); i++) {
-      fill(causeColours[i]);
-      circle(20, 20*(i+1.5), 15);
-      textAlign(LEFT);
-      fill(0);
-      text("- " + causes.get(i), 30, 20*(i+1.75));
-    }
-    
-    text("The number of yellow triangles are the number of logic errors", 10, 120);
-    text("The number of red circles are the number of syntax errors", 10, 140);
+    drawLegend();
   }
 }
 
@@ -194,4 +172,27 @@ void drawSyntaxErrors(int numOfErrors, int entrySize, float entryX, float entryY
     fill(255, 0, 0);
     circle(x, y, entrySize * 0.5);
   }
+}
+
+void drawLegendText() {
+  fill(0);
+  textAlign(LEFT, TOP);
+  text("Press any key for the legend", 0, 0);
+}
+
+void drawLegend() {
+  drawEntry(new Entry("Monday", "Dear Data", 3, 3), 50, width / 2, height / 2);
+    fill(0);
+    textAlign(LEFT, TOP);
+    text("The colour of the circle is the cause for programming", 0, 0);
+    for (int i = 0; i<causes.size(); i++) {
+      fill(causeColours[i]);
+      circle(20, 20*(i+1.5), 15);
+      textAlign(LEFT);
+      fill(0);
+      text("- " + causes.get(i), 30, 20*(i+1.75));
+    }
+    
+    text("The number of yellow triangles are the number of logic errors", 10, 120);
+    text("The number of red circles are the number of syntax errors", 10, 140);
 }
