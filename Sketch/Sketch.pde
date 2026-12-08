@@ -16,7 +16,7 @@ void setup() {
 
 void draw() {
   background(200);
-  if (!keyPressed) {
+  if (!keyPressed) { // Only draws the legend when a key is pressed
     drawLegendText();
     
     drawAxis();
@@ -40,38 +40,38 @@ void initialiseVariables() {
   days.add("Thursday");
   days.add("Friday");
   days.add("Saturday");
-  days.add("Sunday");
+  days.add("Sunday"); // Adds each possible day in order
 }
 
 void readData() {
   String[] lines = loadStrings("Data.csv");
   for (int i = 0; i < lines.length; i++) {
     if (i == 0) {
-      categories = lines[i].split(",");
+      categories = lines[i].split(","); // Gets data headers
     } else {
       String[] values = lines[i].split(",");
       String day = values[0].strip();
       String cause = values[1].strip();
       int numOfLogicErrors = Integer.parseInt(values[2].strip());
-      int numOfSyntaxErrors = Integer.parseInt(values[3].strip());
+      int numOfSyntaxErrors = Integer.parseInt(values[3].strip()); // Splits line into separate data pieces
 
       if (!causes.contains(cause)) {
-        causes.add(cause);
+        causes.add(cause); // Only adds the cause to the list if it hasn't been previously added
       }
 
-      entries.add(new Entry(day, cause, numOfLogicErrors, numOfSyntaxErrors));
+      entries.add(new Entry(day, cause, numOfLogicErrors, numOfSyntaxErrors)); // Creates a new instance of the Entry class and adds it to a list
     }
   } 
 }
 
-void generateColours() {
+void generateColours() { // Generates random colours for each cause
   causeColours = new color[causes.size()];
   for(int i = 0; i < causeColours.length; i++) {
     causeColours[i] = color(random(255), random(255), random(255));
   }
 }
 
-void drawAxis() {
+void drawAxis() { // Draws the axis for the diagram
   stroke(0);
   axisLowerX = width*(1.0/12);
   axisUpperX = width*(11.0/12);
@@ -83,7 +83,7 @@ void drawAxis() {
   line(axisLowerX, axisUpperY, axisLowerX, axisLowerY);
 }
 
-void drawAxisText() {
+void drawAxisText() { // Draws the text for each section of the axis
   fill(0);
   int numOfSections = days.size();
 
@@ -96,7 +96,7 @@ void drawAxisText() {
   }
 }
 
-void drawEntries() {
+void drawEntries() { // Iterates through all the entries to draw them
   int[] numOfDays = new int[7];
   int[] entryProgress = new int[7];
   
@@ -115,7 +115,7 @@ void drawEntries() {
   }
 }
 
-void drawEntry(Entry entry, int size, float x, float y) {
+void drawEntry(Entry entry, int size, float x, float y) { // Draws each entry
   ellipseMode(CENTER);
   String day = entry.day;
   String cause = entry.cause;
@@ -133,7 +133,7 @@ void drawEntry(Entry entry, int size, float x, float y) {
 }
 
 void drawLogicErrors(int numOfErrors, int entrySize, float entryX, float entryY) {
-  noStroke();
+  noStroke(); // Draws all the logic errors in a semi circle around the entry
   float degreesApart = PI / numOfErrors / 3;
   for (int i = 0; i < numOfErrors; i++) {
     float x = cos(degreesApart * i * 3);
@@ -161,7 +161,7 @@ void drawLogicErrors(int numOfErrors, int entrySize, float entryX, float entryY)
 }
 
 void drawSyntaxErrors(int numOfErrors, int entrySize, float entryX, float entryY) {
-  noStroke();
+  noStroke(); // Draws all the syntax errors in a semi circle around the entry
   float degreesApart = PI / numOfErrors / 3;
   for (int i = 0; i < numOfErrors; i++) {
     float x = cos(PI + degreesApart * i * 3);
@@ -174,25 +174,25 @@ void drawSyntaxErrors(int numOfErrors, int entrySize, float entryX, float entryY
   }
 }
 
-void drawLegendText() {
+void drawLegendText() { // Draws text for how to show the legend
   fill(0);
   textAlign(LEFT, TOP);
   text("Press any key for the legend", 0, 0);
 }
 
-void drawLegend() {
-  drawEntry(new Entry("Monday", "Dear Data", 3, 3), 50, width / 2, height / 2);
+void drawLegend() { // Draws the legend
+  drawEntry(new Entry("Monday", "Dear Data", 3, 3), 50, width / 2, height / 2); 
+  fill(0); // Draws an example entry
+  textAlign(LEFT, TOP);
+  text("The colour of the circle is the cause for programming", 0, 0);
+  for (int i = 0; i<causes.size(); i++) { // Shows what the different cause colours represent
+    fill(causeColours[i]);
+    circle(20, 20*(i+1.5), 15);
+    textAlign(LEFT);
     fill(0);
-    textAlign(LEFT, TOP);
-    text("The colour of the circle is the cause for programming", 0, 0);
-    for (int i = 0; i<causes.size(); i++) {
-      fill(causeColours[i]);
-      circle(20, 20*(i+1.5), 15);
-      textAlign(LEFT);
-      fill(0);
-      text("- " + causes.get(i), 30, 20*(i+1.75));
-    }
-    
-    text("The number of yellow triangles are the number of logic errors", 10, 120);
-    text("The number of red circles are the number of syntax errors", 10, 140);
+    text("- " + causes.get(i), 30, 20*(i+1.75));
+  }
+  
+  text("The number of yellow triangles are the number of logic errors", 10, 120); // Defines the symbols for the errors
+  text("The number of red circles are the number of syntax errors", 10, 140);
 }
